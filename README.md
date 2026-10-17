@@ -1,91 +1,311 @@
-👋 Hi, I'm Rohan Immidichetty
+<div align="center">
 
-🎓 B.Tech – Internet of Things (IoT) | Final Year
-🏫 KL University | India
-🚀 Passionate about AI, IoT Systems, Robotics, Blockchain & Intelligent Automation
+# 👋 Hi, I'm Rohan Immidichetty
 
-💡 About Me
+### `GenAI Engineer` · `AI/ML` · `Computer Vision` · `Full-Stack` · `Robotics`
 
-I build real-world intelligent systems by combining IoT, AI, Robotics, and Blockchain.
-My work focuses on developing end-to-end solutions — from embedded hardware and wireless communication to backend systems and AI-driven intelligence.
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=22&pause=1000&color=36BCF7&center=true&vCenter=true&width=700&lines=Building+AI+systems+for+real-world+problems;GenAI+%7C+LLMs+%7C+RAG+%7C+Computer+Vision;Full-Stack+AI+%7C+Robotics+%7C+IoT;Turning+ideas+into+working+systems+%F0%9F%9A%80" />
 
-I enjoy solving complex engineering problems and transforming ideas into scalable, impactful technologies.
+<p>
+  <a href="https://github.com/icrohan">
+    <img src="https://img.shields.io/github/followers/icrohan?label=Followers&style=for-the-badge&logo=github" />
+  </a>
+  <a href="https://github.com/icrohan?tab=repositories">
+    <img src="https://img.shields.io/github/stars/icrohan?label=Stars&style=for-the-badge&logo=github" />
+  </a>
+  <a href="https://www.linkedin.com/in/rohan-immidichetty-59a752249/">
+    <img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin" />
+  </a>
+</p>
 
-🛠️ Tech Stack
-👨‍💻 Languages
+</div>
 
-Python | C++ | Java | JavaScript | SQL
+---
 
-📡 IoT & Embedded Systems
+## 🧠 About Me
 
-ESP32 | Arduino | Raspberry Pi | LoRa | LoRaWAN | Sensors (NPK, Soil Moisture, IR, Gas, Temp)
+```text
+┌──────────────────────────────────────────────────────────────┐
+│  Rohan Immidichetty                                          │
+│  ──────────────────────────────────────────────────────────── │
+│  🎓 B.Tech — Internet of Things                              │
+│  🏫 KL University                                           │
+│  🤖 GenAI / AI Engineer                                     │
+│  🌎 India                                                   │
+│                                                              │
+│  I build intelligent systems that connect AI with the        │
+│  real world — combining software, computer vision,          │
+│  robotics, IoT and cloud technologies.                      │
+└──────────────────────────────────────────────────────────────┘
+```
 
-🧠 AI / ML & Computer Vision
+I enjoy taking ideas from **concept → architecture → implementation → deployment**.
 
-OpenCV | PyTorch | TensorFlow | Scikit-learn | Generative AI | AI Agents
+My work spans **Generative AI, LLMs, RAG, AI Agents, Computer Vision, Machine Learning, Full-Stack Development, Robotics and IoT**.
 
-🌐 Web & Backend
+I’m particularly interested in building AI applications that move beyond demos and work reliably in real-world environments.
 
-Node.js | React.js | Express.js | REST APIs
+---
 
-⛓️ Blockchain & Web3
+## ⚡ Current Focus
 
-Solidity | Ethereum | Smart Contracts | Web3 Integration
+<table>
+<tr>
+<td width="50%">
 
-📱 Tools & Technologies
+### 🤖 Generative AI
+- LLM Applications
+- RAG Systems
+- AI Agents
+- Prompt Engineering
+- LLM Evaluation
+- AI-powered APIs
 
-Git | Docker | MQTT | Firebase | MongoDB | MySQL | Postman
+</td>
+<td width="50%">
 
-📦 Projects
-🌱 Smart Greenhouse Monitoring System
+### 👁️ Computer Vision
+- YOLO
+- OpenCV
+- Object Detection
+- Tracking
+- OCR / ANPR
+- Real-time Video AI
 
-LoRa Mesh / LoRaWAN-based system for long-range wireless data transmission in agriculture with real-time sensor monitoring.
+</td>
+</tr>
 
-📡 Outdoor Air Quality & Weather Monitoring
+<tr>
+<td>
 
-IoT-based environmental monitoring system providing real-time analytics and insights.
+### 💻 Full-Stack AI
+- React / Next.js
+- Node.js
+- Python
+- REST APIs
+- SQL / PostgreSQL
+- Docker
 
-🪖 Helmet Detection System
+</td>
+<td>
 
-Computer Vision project using OpenCV to detect helmet usage for safety compliance.
+### 🤖 Intelligent Systems
+- Robotics
+- ESP32
+- IoT
+- MQTT
+- Edge AI
+- AWS
 
-🏥 Healthcare Monitoring System
+</td>
+</tr>
+</table>
 
-Sensor-based system for real-time patient health tracking and alerts.
+---
 
-💡 Smart Street Lighting (LoRaWAN)
+# 📊 GitHub Dashboard
 
-Energy-efficient smart city solution using wireless IoT networks for automated lighting control.
+<div align="center">
 
-🤖 GenAI Voice-Interactive Robotic Assistant
+<img src="https://github-readme-stats.vercel.app/api?username=icrohan&show_icons=true&theme=tokyonight&hide_border=true&count_private=true&include_all_commits=true" height="180"/>
 
-AI-powered robot using speech recognition, text-to-speech, and intelligent response generation.
+<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=icrohan&layout=compact&theme=tokyonight&hide_border=true&langs_count=8" height="180"/>
 
-🚦 Smart Urban System
+</div>
 
-Integrated IoT system using ESP32 with sensors and actuators for traffic, safety, and environmental automation.
+<br>
 
-🏆 Achievements
+<div align="center">
 
-🏆 Winner – Eco Hackathon @ IIT BHU
-🏆 Finalist at Flipkart GRiD 6.0
-🏅 4th Place – Unplugged 2.0 Hardware Hackathon (Mumbai)
-💡 Built multiple real-world IoT + AI + Robotics systems
+<img src="https://streak-stats.demolab.com?user=icrohan&theme=tokyonight&hide_border=true" />
 
-🎯 Current Focus
+</div>
 
-🔹 AI-powered autonomous systems & agents
-🔹 Scalable IoT networks (LoRa Mesh, edge computing)
-🔹 Blockchain-integrated smart systems
-🔹 Full-stack intelligent applications
+---
 
-🤝 Let's Connect
+# 🚀 Featured Projects
 
-📬 Open to Internships | International Opportunities | Collaborations
+### 🎥 AI-Powered Campus Safety & Vehicle Intelligence
 
-💡 "Building intelligent systems that connect the physical world with smart decision-making."
+**Computer Vision · YOLO · OpenCV · Tracking · Real-Time AI**
 
-![GitHub Stats](https://github-readme-stats.vercel.app/api?username=icrohan&show_icons=true&theme=radical)
+An AI-powered camera system designed to understand vehicle movement through CCTV feeds.
 
-![Top Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=icrohan&layout=compact&theme=radical)
+**Capabilities**
 
+`Vehicle Detection` → `Tracking` → `Entry/Exit Zones` → `Number Plate Recognition` → `Violation Detection` → `Analytics`
+
+---
+
+### 🌱 AgroEye — AI Plant Health Monitoring
+
+**AWS IoT · Computer Vision · Machine Learning · SageMaker**
+
+A smart agriculture platform combining environmental sensors with AI-based plant health monitoring.
+
+`ESP32` → `AWS IoT Core` → `Sensor Data` → `ML Model` → `SageMaker` → `Alerts`
+
+---
+
+### 🤖 GenAI Voice-Interactive Robot
+
+**GenAI · Speech Recognition · TTS · Robotics · AI Agents**
+
+A voice-interactive robotic assistant capable of understanding spoken commands and generating intelligent responses.
+
+`Voice Input` → `Speech-to-Text` → `LLM` → `Decision Logic` → `Text-to-Speech` → `Robot`
+
+---
+
+### 🚦 Smart Urban Intelligence
+
+**IoT · ESP32 · Computer Vision · Real-Time Systems**
+
+An intelligent infrastructure concept combining sensors, cameras and automation for safer and smarter environments.
+
+---
+
+# 🧩 Engineering Stack
+
+<div align="center">
+
+### Languages
+
+<img src="https://skillicons.dev/icons?i=python,cpp,java,js,ts,dart,sql" />
+
+### AI / ML
+
+<img src="https://skillicons.dev/icons?i=pytorch,tensorflow,opencv" />
+
+### Frontend / Backend
+
+<img src="https://skillicons.dev/icons?i=react,nextjs,nodejs,express,fastapi" />
+
+### Cloud / DevOps
+
+<img src="https://skillicons.dev/icons?i=aws,docker,git,github,postgres,mysql" />
+
+### IoT / Hardware
+
+<img src="https://skillicons.dev/icons?i=arduino,raspberrypi" />
+
+</div>
+
+---
+
+# 🏆 Achievements
+
+<div align="center">
+
+| 🏆 | Achievement |
+|---|---|
+| 🥇 | **4× Hackathon Winner** |
+| 📰 | **44× Featured in Newspapers & TV** |
+| 🚀 | Built multiple real-world AI + IoT + Robotics systems |
+| 🎓 | B.Tech — Internet of Things |
+| ☁️ | OCI Certified Foundations Associate |
+| 🤖 | Claude Certified Architect — Foundations |
+
+</div>
+
+---
+
+# 💼 Experience
+
+### Cognizant — Full Stack Engineer Intern
+**Apr 2026 – Aug 2026**
+
+Worked on a production-oriented full-stack application using:
+
+`React` · `Vite` · `Spring Cloud` · `Microservices` · `JWT/RBAC` · `OpenFeign` · `Resilience4j` · `MySQL`
+
+Also explored the use of **Generative AI during development and implementation**.
+
+---
+
+### Outlier AI — LLM Evaluation & Prompt Engineer
+
+Worked on evaluating AI-generated responses, prompt quality and model behaviour.
+
+**Focus:** `LLMs` · `Prompt Engineering` · `AI Evaluation`
+
+---
+
+# 🧠 How I Build
+
+```text
+                ┌─────────────────┐
+                │      IDEA       │
+                └────────┬────────┘
+                         ↓
+                ┌─────────────────┐
+                │   AI / SYSTEM   │
+                │    DESIGN       │
+                └────────┬────────┘
+                         ↓
+        ┌────────────────┴────────────────┐
+        ↓                                 ↓
+ ┌───────────────┐                 ┌───────────────┐
+ │ AI / ML Model │                 │ Backend / API │
+ └───────┬───────┘                 └───────┬───────┘
+         │                                 │
+         └──────────────┬──────────────────┘
+                        ↓
+               ┌──────────────────┐
+               │ Real-World App   │
+               └────────┬─────────┘
+                        ↓
+               🚀 DEPLOY & SCALE
+```
+
+---
+
+# 📈 Contribution Activity
+
+<div align="center">
+
+<img src="https://github-readme-activity-graph.vercel.app/graph?username=icrohan&theme=tokyo-night&hide_border=true&area=true" width="100%"/>
+
+</div>
+
+---
+
+# 🐍 Contribution Snake
+
+<div align="center">
+
+<img src="https://raw.githubusercontent.com/icrohan/icrohan/output/github-contribution-grid-snake.svg" alt="GitHub Contribution Snake"/>
+
+</div>
+
+---
+
+# 🌐 Connect With Me
+
+<div align="center">
+
+<a href="https://www.linkedin.com/in/rohan-immidichetty-59a752249/">
+<img src="https://img.shields.io/badge/LinkedIn-Rohan_Immidichetty-0A66C2?style=for-the-badge&logo=linkedin"/>
+</a>
+
+<a href="mailto:your-email@example.com">
+<img src="https://img.shields.io/badge/Email-Contact_Me-EA4335?style=for-the-badge&logo=gmail"/>
+</a>
+
+<a href="https://github.com/icrohan">
+<img src="https://img.shields.io/badge/GitHub-icrohan-181717?style=for-the-badge&logo=github"/>
+</a>
+
+</div>
+
+---
+
+<div align="center">
+
+### 🚀 Building intelligent systems that connect AI with the real world.
+
+**AI • GenAI • Computer Vision • Full-Stack • Robotics • IoT**
+
+<img src="https://komarev.com/ghpvc/?username=icrohan&style=flat-square&color=blue" alt="Profile Views"/>
+
+</div>
