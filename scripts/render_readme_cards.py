@@ -1,4 +1,4 @@
-"""Render the README cards from data/github.json into cards/dark/*.svg and cards/light/*.svg.
+"""Render the README cards from data/github.json (public repos) and the content lists below into cards/dark/*.svg and cards/light/*.svg.
 
 The cards are shown through <img>, so each SVG carries everything it needs: an inline <style> with CSS keyframes and fonts embedded as
 base64 WOFF2 data URIs (subset to ASCII plus a few symbols, see fonts/). Every animation is CSS, so prefers-reduced-motion switches all of
@@ -28,8 +28,8 @@ W = 840
 
 SITE = "https://icrohan.github.io"
 ROLE = "Forward Deployed AI Engineer · PerceptOV Labs"
-TAGLINE = ["Generative AI engineer and full-stack developer working across",
-           "LLM applications, computer vision, IoT and robotics."]
+TAGLINE = ["I take AI from research idea to running system:",
+           "video pipelines, LLM agents and robots that ship."]
 META = "Bangalore, IN  ·  GenAI  ·  Vision  ·  Robotics  ·  IoT"
 
 # The four worlds match the four modes of icrohan.github.io. Each counts the public repos listed for it (only repos that exist are counted).
@@ -70,28 +70,40 @@ PROJECTS = [
 ]
 
 RECOGNITION = [
-    {"n": 4, "suffix": "×", "label": "hackathon wins"},
-    {"n": 44, "suffix": "", "label": "newspaper & TV features"},
-    {"n": 2, "suffix": "", "label": "certifications", "note": "OCI · Claude Architect"},
-    {"n": None, "text": "B.Tech", "label": "Internet of Things", "note": "KL University"},
+    {"n": 4, "suffix": "×", "label": "hackathon wins", "note": "IIT BHU Eco · Unplugged 2.0"},
+    {"n": None, "text": "9.34", "label": "CGPA, B.Tech IoT", "note": "KL University · 2022–2026"},
+    {"n": 3, "suffix": "", "label": "certifications", "note": "Claude · AI Fluency · OCI"},
+    {"n": None, "text": "Press", "label": "newspaper & TV features", "note": "Luna · LoRa street lighting"},
 ]
 
 STACK = OrderedDict([
     ("Languages", ["Python", "C++", "Java", "JavaScript", "TypeScript", "Dart", "SQL"]),
-    ("AI / ML", ["PyTorch", "TensorFlow", "OpenCV", "YOLO", "MediaPipe", "LLMs", "RAG"]),
+    ("GenAI", ["LLMs", "RAG", "AI Agents", "LangChain", "Hugging Face", "LLM Evaluation"]),
+    ("Vision / ML", ["PyTorch", "TensorFlow", "OpenCV", "YOLO", "Pose Estimation", "FFmpeg"]),
     ("Web", ["React", "Next.js", "Node.js", "Express", "FastAPI", "Spring Boot"]),
-    ("Cloud", ["AWS", "Docker", "Git", "PostgreSQL", "MySQL"]),
-    ("Hardware", ["ESP32", "Arduino", "Raspberry Pi", "MQTT", "LoRa"]),
+    ("Cloud / Data", ["AWS", "Oracle Cloud", "Docker", "PostgreSQL", "MySQL", "MongoDB"]),
+    ("IoT / Robots", ["ESP32", "Arduino", "Raspberry Pi", "MQTT", "LoRa", "ESP-NOW", "Servos"]),
 ])
 
 EXPERIENCE = [
     {"org": "PerceptOV Labs", "role": "Forward Deployed AI Engineer", "when": "now",
-     "what": "AI video processing, annotation and QC pipelines"},
+     "what": "AI video processing, data annotation and QC pipelines"},
     {"org": "Cognizant", "role": "Full Stack Engineer Intern", "when": "Apr – Aug 2026",
-     "what": "React · Spring Cloud microservices · JWT/RBAC · Resilience4j"},
-    {"org": "Outlier AI", "role": "LLM Evaluation & Prompt Engineer", "when": "",
-     "what": "Evaluating model responses, prompt quality and behaviour"},
+     "what": "Built ReleasePilot: Spring Cloud gateway, Eureka, JWT/RBAC, Resilience4j"},
+    {"org": "Mindrift", "role": "AI Data Annotator", "when": "Jan – Dec 2025",
+     "what": "Training data for AI models"},
+    {"org": "Outlier AI", "role": "LLM Evaluation & Prompt Engineer", "when": "Oct 2024 – Jun 2025",
+     "what": "Evaluating model outputs in human-in-the-loop workflows"},
+    {"org": "Sky Trade", "role": "Blockchain & Full-Stack Intern", "when": "Nov – Dec 2024",
+     "what": "Blockchain and full-stack development"},
+    {"org": "Webacy", "role": "Web3 Security Data Analyst", "when": "Aug – Oct 2024",
+     "what": "Web3 security data analysis"},
 ]
+
+# The forward-deployed loop from icrohan.github.io (#approach).
+SHIP = [("Understand", "the people"), ("Constraints", "latency · cost"), ("Design", "end to end"), ("AI pipeline", "ML · LLM · CV"),
+        ("Product", "UI + API"), ("Integrate", "models · infra"), ("Real data", "messy inputs"), ("Evaluate", "human review"),
+        ("Deploy", "and iterate")]
 
 # ---------------------------------------------------------------- palette (from icrohan.github.io)
 
@@ -105,8 +117,7 @@ THEMES = {
 }
 
 # The page plays top to bottom: each card starts a little after the one above.
-START = {"hero": 0.0, "graph": 0.8, "activity": 1.4, "tiles": 2.0, "projects": 2.6, "recognition": 3.0, "stack": 3.3,
-         "experience": 3.5}
+START = {"hero": 0.0, "ship": 0.8, "tiles": 1.6, "projects": 2.2, "experience": 2.6, "recognition": 3.0, "stack": 3.3}
 
 FONTS = {"serif": ("IS", "serif.woff2", "normal", 400), "serif-i": ("IS", "serif-italic.woff2", "italic", 400),
          "sans": ("Geist", "geist-400.woff2", "normal", 400), "sans-b": ("Geist", "geist-600.woff2", "normal", 600),
@@ -195,38 +206,9 @@ def shine(id_, color, w, h, delay, period=6.0, angle=20) -> tuple[str, str]:
     return defs, el
 
 
-# ---------------------------------------------------------------- stats
+# ---------------------------------------------------------------- data
 
-days = [(dt.date.fromisoformat(d["date"]), d["count"]) for d in DATA["contributions"]]
-counts = dict(days)
-TOTAL = sum(c for _, c in days)
-ACTIVE = sum(1 for _, c in days if c)
-busiest_day, busiest = max(days, key=lambda dc: (dc[1], dc[0]))
-
-
-def streaks():
-    longest = run = 0
-    for _, c in days:
-        run = run + 1 if c else 0
-        longest = max(longest, run)
-    cur, i = 0, len(days) - 1
-    if days[i][1] == 0:  # today may not have started yet
-        i -= 1
-    while i >= 0 and days[i][1]:
-        cur, i = cur + 1, i - 1
-    return cur, longest
-
-
-CUR_STREAK, LONG_STREAK = streaks()
-last = days[-1][0]
-MONTHS = []
-y, m = last.year, last.month
-for _ in range(12):
-    MONTHS.append((y, m, sum(c for d, c in days if d.year == y and d.month == m)))
-    y, m = (y, m - 1) if m > 1 else (y - 1, 12)
-MONTHS.reverse()
 REPOS = {r["name"]: r for r in DATA["repos"] if not r["fork"]}
-fmt_day = lambda d: d.strftime("%b ") + str(d.day) + d.strftime(", %Y")
 
 
 # ---------------------------------------------------------------- cards
@@ -253,8 +235,8 @@ def hero(t) -> str:
                 f'<text x="{px+16}" y="{py+24}" class="mono" font-size="11" fill="{t["muted"]}">~/rohan</text>'
                 f'<line x1="{px}" y1="{py+38}" x2="{px+pw}" y2="{py+38}" stroke="{t["line"]}"/></g>')
     lines = [("$", "whoami"), ("", "rohan immidichetty"), ("$", "cat now.txt"), ("", "egocentric video QC"),
-             ("", "@ perceptov labs"), ("$", "ls ./worlds"), ("w", ""), ("$", "cat focus.txt"), ("", "agents · CV pipelines"),
-             ("", "robots that leave the demo")]
+             ("", "@ perceptov labs"), ("$", "ls ./worlds"), ("w", ""), ("$", "cat record.txt"), ("", "4× hackathon winner"),
+             ("", "press & TV · CGPA 9.34")]
     yy = py + 64
     for i, (k, txt) in enumerate(lines):
         d = s + .7 + i * .16
@@ -277,90 +259,36 @@ def hero(t) -> str:
                "Rohan Immidichetty, " + ROLE + ". " + " ".join(TAGLINE))
 
 
-def graph(t) -> str:
-    s = START["graph"]
-    first = days[0][0] - dt.timedelta(days=(days[0][0].weekday() + 1) % 7)  # the Sunday that starts the first column
-    nz = sorted(c for _, c in days if c)
-    q = [nz[int(len(nz) * f)] if nz else 1 for f in (.25, .5, .75)]
-    level = lambda c: 0 if c == 0 else 1 + sum(c > x for x in q)
-    op = {1: .32, 2: .55, 3: .78, 4: 1}
-    x0, y0, cell, gap = 70, 74, 11, 3
-    css = "".join(f".k{i}{{animation-delay:{s + .25 + i*.022:.3f}s}}" for i in range(54))
-    css += ".c{animation:pop .4s cubic-bezier(.2,.8,.2,1) both}"
-    body = [f'<g {anim("rise", .7, s)}><text x="36" y="48" class="serif" font-size="30" fill="{t["fg"]}">{TOTAL} '
-            f'<tspan class="it" fill="{t["accent"]}">contributions</tspan></text></g>',
-            f'<text x="{W-36}" y="46" text-anchor="end" class="mono up" font-size="10.5" fill="{t["muted"]}" {anim("fade", .6, s+.2)}>'
-            f'last 12 months · updated {e(DATA["fetched_at"])}</text>']
-    for r, lab in ((1, "Mon"), (3, "Wed"), (5, "Fri")):
-        body.append(f'<text x="36" y="{y0 + r*(cell+gap) + 9}" class="mono" font-size="9.5" fill="{t["muted"]}">{lab}</text>')
-    seen, last_col = set(), -9
-    for d, c in days:
-        col = (d - first).days // 7
-        row = (d.weekday() + 1) % 7
-        x, y = x0 + col * (cell + gap), y0 + row * (cell + gap)
-        if row == 0 and (d.year, d.month) not in seen and col < 51:
-            seen.add((d.year, d.month))
-            if col - last_col >= 3:  # skip a label that would collide with the one before it
-                last_col = col
-                body.append(f'<text x="{x}" y="{y0 - 10}" class="mono" font-size="9.5" fill="{t["muted"]}">{d.strftime("%b")}</text>')
-        lv = level(c)
-        fill = t["line2"] if lv == 0 else t["accent"]
-        opa = "" if lv == 0 else f' fill-opacity="{op[lv]}"'
-        tip = f"{c} contribution{'s' if c != 1 else ''} on {fmt_day(d)}"
-        body.append(f'<rect class="c fb k{col}" x="{x}" y="{y}" width="{cell}" height="{cell}" rx="2.5" fill="{fill}"{opa}><title>{tip}</title></rect>')
-    # legend
-    lx = W - 36 - 5 * (cell + gap) - 70
-    body.append(f'<text x="{lx}" y="{y0 + 7*(cell+gap) + 22}" class="mono" font-size="9.5" fill="{t["muted"]}">less</text>')
-    for i in range(5):
-        fill, opa = (t["line2"], 1) if i == 0 else (t["accent"], op[i])
-        body.append(f'<rect x="{lx + 30 + i*(cell+gap)}" y="{y0 + 7*(cell+gap) + 13}" width="{cell}" height="{cell}" rx="2.5" fill="{fill}" fill-opacity="{opa}"/>')
-    body.append(f'<text x="{lx + 30 + 5*(cell+gap) + 4}" y="{y0 + 7*(cell+gap) + 22}" class="mono" font-size="9.5" fill="{t["muted"]}">more</text>')
-    return svg(W, 210, t, ["serif", "serif-i", "mono"], "".join(body),
-               f"Contribution graph: {TOTAL} contributions in the last 12 months", css)
-
-
-def activity(t) -> str:
-    s = START["activity"]
-    best = max(range(12), key=lambda i: (MONTHS[i][2], i))
-    top = max(1, MONTHS[best][2])
-    bx, by, bw, gap, hmax = 40, 196, 26, 13, 120
-    body = [f'<text x="36" y="46" class="mono up" font-size="10.5" fill="{t["muted"]}" {anim("fade", .5, s)}>contributions per month</text>']
-    for i, (y, m, c) in enumerate(MONTHS):
-        x = bx + i * (bw + gap)
-        h = max(3, round(hmax * c / top)) if c else 3
-        fill = t["accent"] if i == best else t["line2"]
-        d = s + .2 + i * .06
-        body.append(f'<rect x="{x}" y="{by - hmax}" width="{bw}" height="{hmax}" rx="5" fill="{t["line"]}"/>')
-        body.append(f'<rect class="bot" x="{x}" y="{by - h}" width="{bw}" height="{h}" rx="5" fill="{fill}" '
-                    f'style="animation:grow .7s cubic-bezier(.2,.8,.2,1) {d:.2f}s both"><title>{c} in {dt.date(y, m, 1).strftime("%B %Y")}</title></rect>')
-        body.append(f'<text x="{x + bw/2}" y="{by + 18}" text-anchor="middle" class="mono" font-size="9.5" '
-                    f'fill="{t["fg"] if i == best else t["muted"]}">{dt.date(y, m, 1).strftime("%b")}</text>')
-        if i == best:
-            body.append(f'<g class="fb" style="animation:pop .5s cubic-bezier(.2,.8,.2,1) {s + 1.1:.2f}s both">'
-                        f'<text x="{x + bw/2}" y="{by - h - 9}" text-anchor="middle" class="serif" font-size="22" fill="{t["accent"]}">{c}</text></g>')
-    langs = {}
-    for r in REPOS.values():
-        if r["language"]:
-            langs[r["language"]] = langs.get(r["language"], 0) + 1
-    top_lang, top_n = max(langs.items(), key=lambda kv: kv[1]) if langs else ("-", 0)
-    # A streak is shown only when it says something; otherwise breadth (repos, top language) says more.
-    first_stats = [(CUR_STREAK, "current streak", "days")] if CUR_STREAK >= 7 else [(len(REPOS), "public repos", f"{len(langs)} languages")]
-    stats = first_stats + [(ACTIVE, "active days", "last 12 months"), (busiest, "busiest day", fmt_day(busiest_day)),
-                           (top_lang, "top language", f"{top_n} repos")]
-    sx0 = 540
-    body.append(f'<line x1="{sx0 - 24}" y1="40" x2="{sx0 - 24}" y2="214" stroke="{t["line"]}"/>')
-    for i, (v, lab, unit) in enumerate(stats):
-        x, y = sx0 + (i % 2) * 140, 92 + (i // 2) * 92
-        d = s + .5 + i * .12
-        body.append(f'<g {anim("rise", .6, d)}><text x="{x}" y="{y - 40}" class="mono up" font-size="9.5" fill="{t["muted"]}">{e(lab)}</text>'
-                    f'<text x="{x}" y="{y + 18}" class="mono" font-size="10" fill="{t["muted"]}">{e(unit)}</text></g>')
-        if isinstance(v, int):
-            body.append(countup(x, y, v, d + .1, f'class="serif" font-size="40" fill="{t["fg"]}"'))
-        else:
-            body.append(f'<text x="{x}" y="{y}" class="serif" font-size="40" fill="{t["fg"]}" {anim("rise", .6, d + .1)}>{e(v)}</text>')
-    return svg(W, 236, t, ["serif", "mono"], "".join(body),
-               f"Monthly contributions. {len(REPOS)} public repos, {ACTIVE} active days, "
-               f"busiest day {fmt_day(busiest_day)} with {busiest}.")
+def ship(t) -> str:
+    """The forward-deployed loop: nine steps joined by a line that draws itself, with a pulse that keeps travelling along it."""
+    s = START["ship"]
+    n = len(SHIP)
+    x0, x1, ly = 64, W - 64, 132
+    step = (x1 - x0) / (n - 1)
+    css = (f"@keyframes draw{{from{{stroke-dashoffset:{x1 - x0}}}to{{stroke-dashoffset:0}}}}"
+           f"@keyframes travel{{0%{{transform:translateX(0);opacity:0}}8%{{opacity:1}}92%{{opacity:1}}"
+           f"100%{{transform:translateX({x1 - x0}px);opacity:0}}}}")
+    body = [f'<g {anim("rise", .7, s)}><text x="36" y="44" class="mono up" font-size="10.5" fill="{t["muted"]}">how I ship · forward deployed</text>'
+            f'<text x="36" y="82" class="serif" font-size="32" fill="{t["fg"]}">From problem '
+            f'<tspan class="it" fill="{t["accent"]}">to production.</tspan></text></g>',
+            f'<line x1="{x0}" y1="{ly}" x2="{x1}" y2="{ly}" stroke="{t["line2"]}" stroke-width="2"/>',
+            f'<line x1="{x0}" y1="{ly}" x2="{x1}" y2="{ly}" stroke="{t["accent"]}" stroke-width="2" stroke-dasharray="{x1 - x0}" '
+            f'style="animation:draw 1.6s cubic-bezier(.6,0,.2,1) {s + .3:.2f}s both"/>',
+            f'<circle cx="{x0}" cy="{ly}" r="4" fill="{t["accent"]}" opacity="0" '
+            f'style="animation:travel 3.2s ease-in-out {s + 2.2:.2f}s infinite"/>']
+    for i, (head, sub) in enumerate(SHIP):
+        x = x0 + i * step
+        d = s + .3 + 1.6 * i / (n - 1)
+        last = i == n - 1
+        body.append(f'<g class="fb" style="animation:pop .45s cubic-bezier(.2,.8,.2,1) {d:.2f}s both">'
+                    f'<circle cx="{x}" cy="{ly}" r="15" fill="{t["accent"] if last else t["bg"]}" stroke="{t["accent"]}" stroke-width="1.5"/>'
+                    f'<text x="{x}" y="{ly + 4}" text-anchor="middle" class="mono mb" font-size="10.5" '
+                    f'fill="{t["bg"] if last else t["accent"]}">{i + 1:02d}</text></g>')
+        body.append(f'<g {anim("rise", .5, d + .1)}><text x="{x}" y="{ly + 38}" text-anchor="middle" class="sans b" font-size="12" '
+                    f'fill="{t["fg"]}">{e(head)}</text><text x="{x}" y="{ly + 55}" text-anchor="middle" class="mono" font-size="9" '
+                    f'fill="{t["muted"]}">{e(sub)}</text></g>')
+    return svg(W, 212, t, ["serif", "serif-i", "sans-b", "mono", "mono-b"], "".join(body),
+               "How I ship, from problem to production: " + ", ".join(h for h, _ in SHIP) + ".", css)
 
 
 def tile(t, i, w_) -> str:
@@ -462,7 +390,7 @@ def experience(t) -> str:
         dot = t["accent"] if x_["when"] == "now" else t["line2"]
         body.append(f'<g {anim("rise", .6, d)}>')
         if i < len(EXPERIENCE) - 1:
-            body.append(f'<line x1="42" y1="{y + 4}" x2="42" y2="{y + 64}" stroke="{t["line2"]}"/>')
+            body.append(f'<line x1="42" y1="{y + 4}" x2="42" y2="{y + 56}" stroke="{t["line2"]}"/>')
         body.append(f'<circle cx="42" cy="{y - 4}" r="5" fill="{dot}"/>')
         if x_["when"] == "now":
             body.append(f'<circle class="fb" cx="42" cy="{y - 4}" r="5" fill="none" stroke="{dot}" opacity="0" '
@@ -473,8 +401,8 @@ def experience(t) -> str:
             body.append(f'<text x="{W - 36}" y="{y}" text-anchor="end" class="mono up" font-size="10" '
                         f'fill="{t["accent"] if x_["when"] == "now" else t["muted"]}">{e(x_["when"])}</text>')
         body.append(f'<text x="64" y="{y + 24}" class="mono" font-size="10.5" fill="{t["muted"]}">{e(x_["what"])}</text></g>')
-        y += 68
-    return svg(W, y - 10, t, ["serif", "sans", "mono"], "".join(body),
+        y += 60
+    return svg(W, y - 4, t, ["serif", "sans", "mono"], "".join(body),
                "Experience. " + " ".join(f"{x['org']}, {x['role']}{', ' + x['when'] if x['when'] else ''}." for x in EXPERIENCE))
 
 
@@ -482,7 +410,7 @@ def main() -> None:
     for name, t in THEMES.items():
         out = ROOT / "cards" / name
         out.mkdir(parents=True, exist_ok=True)
-        files = {"hero.svg": hero(t), "graph.svg": graph(t), "activity.svg": activity(t), "recognition.svg": recognition(t),
+        files = {"hero.svg": hero(t), "ship.svg": ship(t), "recognition.svg": recognition(t),
                  "stack.svg": stack(t), "experience.svg": experience(t)}
         for i, w_ in enumerate(WORLDS):
             files[f"tile-{w_['key']}.svg"] = tile(t, i, w_)
@@ -490,8 +418,7 @@ def main() -> None:
             files[f"project-{p['slug']}.svg"] = project(t, i, p)
         for f, content in files.items():
             (out / f).write_text(content, encoding="utf-8")
-    print(f"rendered {len(files)} cards x {len(THEMES)} themes{' (static)' if STATIC else ''}: "
-          f"{TOTAL} contributions, {ACTIVE} active days, streak {CUR_STREAK}/{LONG_STREAK}")
+    print(f"rendered {len(files)} cards x {len(THEMES)} themes{' (static)' if STATIC else ''}")
 
 
 if __name__ == "__main__":
